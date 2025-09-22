@@ -1,6 +1,28 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Upload, MessageCircle, ChevronRight, Ruler, Layers, Zap, Calculator, CheckCircle2 } from 'lucide-react';
+import {
+  Upload,
+  MessageCircle,
+  ChevronRight,
+  Ruler,
+  Layers,
+  Zap,
+  Calculator,
+  CheckCircle2,
+  Factory,
+  ShieldCheck,
+  TrendingUp,
+  Users,
+  Sparkles,
+  Wrench,
+  ClipboardList,
+  Truck,
+  Headphones,
+  Award,
+  Clock,
+  BadgeCheck,
+  FileText
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -18,6 +40,174 @@ import { Slider } from '@/components/ui/slider';
  */
 
 const brand = { primary: '#2BAA66', accent: '#48D3A6', dark: '#0F6B46' };
+
+const highlights = [
+  {
+    icon: Factory,
+    title: 'Промышленный парк принтеров',
+    description: 'FGF/FFF и смоляные системы до 2 м по трём осям. Одновременная печать крупных деталей и малых серий.'
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Инженерный контроль качества',
+    description: '3D-сканирование, протоколы толщин и механические тесты. Повторяемость партий и гарантия геометрии.'
+  },
+  {
+    icon: TrendingUp,
+    title: 'Экономика проекта под ключ',
+    description: 'Оптимизация веса моделей, подбор материалов и просчёт себестоимости в день обращения.'
+  },
+  {
+    icon: Users,
+    title: 'Проектный менеджмент',
+    description: 'Личный менеджер, подписываем NDA, оформляем договор и отчётность для закупок и тендеров.'
+  }
+];
+
+const processSteps = [
+  {
+    step: '1',
+    icon: ClipboardList,
+    title: 'Бриф и аудит',
+    description: 'Получаем файлы, фото или замеры. Формируем ТЗ, оцениваем конструкцию и сроки.',
+    result: 'Понимание задачи',
+    timing: '30 минут'
+  },
+  {
+    step: '2',
+    icon: Wrench,
+    title: 'Инженерный расчёт',
+    description: 'Подбираем материал, разбиваем крупные изделия на секции, просчитываем крепёж и пост-обработку.',
+    result: 'Коммерческое предложение',
+    timing: 'от 2 часов'
+  },
+  {
+    step: '3',
+    icon: Factory,
+    title: 'Производство',
+    description: 'Печатаем 24/7, контролируем качество, выполняем окраску, шлифовку и сборку.',
+    result: 'Готовые детали',
+    timing: '1–7 дней'
+  },
+  {
+    step: '4',
+    icon: Truck,
+    title: 'Логистика и внедрение',
+    description: 'Упаковываем, доставляем по РФ и СНГ, при необходимости выезжаем на монтаж.',
+    result: 'Запуск объекта',
+    timing: 'по графику'
+  }
+];
+
+const caseStudies = [
+  {
+    title: 'Параметрические перегородки для шоурума',
+    industry: 'Интерьеры, retail',
+    description: 'Спроектировали систему креплений и напечатали 15 модулей высотой 2,4 м из PETG с подсветкой.',
+    result: 'Ввод объекта за 5 дней, экономия 28% бюджета',
+    tags: ['PETG', 'покраска RAL', 'монтаж'],
+    asset: 'case-parametric'
+  },
+  {
+    title: 'Импеллеры и шнеки для пищевой линии',
+    industry: 'Промышленность',
+    description: 'Разработали геометрию, усилили посадочные места, подобрали PA+CF для работы при 120 °C.',
+    result: 'Срок службы 4 месяца против 6 недель в металле',
+    tags: ['PA+CF', 'функциональные детали', 'серия 12 шт.'],
+    asset: 'case-industrial'
+  },
+  {
+    title: 'Корпуса для электроники малого тиража',
+    industry: 'IoT / приборы',
+    description: 'Отсканировали прототип, оптимизировали форму, напечатали серию из ASA с последующей окраской.',
+    result: '120 корпусов за 9 дней, готово к сборке',
+    tags: ['ASA', 'серийное производство', 'окраска'],
+    asset: 'case-enclosure'
+  }
+];
+
+const testimonials = [
+  {
+    quote: '3D ZIPPER быстро подключились к проекту шоурума и помогли адаптировать дизайн под технологию печати. Получили идеальные швы и аккуратную окраску.',
+    author: 'Наталья Ш.',
+    role: 'руководитель архитектурного бюро',
+    company: 'AVO architects',
+    asset: 'review-design'
+  },
+  {
+    quote: 'Ребята спасли линию: изготовили шнеки по образцу и подобрали материал, который выдержал нагрузку. Закупили повторную серию без доработок.',
+    author: 'Алексей М.',
+    role: 'главный инженер производства',
+    company: 'FoodTech plant',
+    asset: 'review-industrial'
+  },
+  {
+    quote: 'Важно, что компания работает официально: договор, NDA, акты и закрывающие документы — всё получаем в срок. Удобный сервис для B2B.',
+    author: 'Ирина К.',
+    role: 'закупки и развитие продукта',
+    company: 'SmartThings',
+    asset: 'review-b2b'
+  }
+];
+
+const resources = [
+  {
+    title: 'Чек-лист подготовки 3D-модели',
+    description: '9 пунктов проверки STL/STEP перед печатью: толщина стенок, фаски, допуски, сборка.',
+    cta: 'Получить чек-лист',
+    asset: 'resource-checklist',
+    leadType: 'resource-checklist'
+  },
+  {
+    title: 'Каталог материалов и отделки',
+    description: 'FFF/FGF, смолы, композиты, палитра RAL и варианты пост-обработки с примерами.',
+    cta: 'Скачать каталог',
+    asset: 'resource-materials',
+    leadType: 'resource-catalog'
+  },
+  {
+    title: 'Калькулятор окупаемости',
+    description: 'Поможем сравнить стоимость печати и традиционного производства, рассчитать ROI проекта.',
+    cta: 'Запросить расчёт',
+    asset: 'resource-roi',
+    leadType: 'resource-roi'
+  }
+];
+
+const guaranteePoints = [
+  {
+    icon: ShieldCheck,
+    title: 'Договор и NDA',
+    description: 'Работаем с юрлицами и ИП, подписываем NDA, предоставляем полный комплект документов.'
+  },
+  {
+    icon: Clock,
+    title: 'Прозрачные сроки',
+    description: 'Фиксируем график производства и доставки, сообщаем статусы на каждом этапе.'
+  },
+  {
+    icon: Headphones,
+    title: 'Поддержка 24/7',
+    description: 'Дежурная линия на случай срочных задач, ночных запусков и монтажей.'
+  },
+  {
+    icon: Award,
+    title: 'Гарантия качества',
+    description: 'Контроль геометрии, испытания образцов и повторный выпуск за наш счёт при несоответствии ТЗ.'
+  }
+];
+
+const keywordPhrases = [
+  '3D печать на заказ в Москве',
+  'производство крупных деталей FGF/FFF',
+  'прототипирование и мелкосерийное производство',
+  'параметрические панели и интерьерные элементы',
+  'промышленные детали из композитов',
+  'корпуса для электроники и приборов',
+  '3D печать TPU и эластичных материалов',
+  'SLA печать высокоточных моделей',
+  'постобработка, окраска и сборка 3D деталей'
+];
 
 function Container({ children, className = '' }) {
   return <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
@@ -239,6 +429,150 @@ function ServiceCard({ title, subtitle, assetKey }){
   );
 }
 
+function FeatureHighlight({ icon: Icon, title, description }){
+  return (
+    <Card className="rounded-2xl border-0 bg-white/90 shadow-md ring-1 ring-black/5">
+      <CardContent className="flex flex-col gap-3">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+          <Icon className="h-6 w-6" />
+        </div>
+        <div>
+          <h3 className="text-lg font-semibold">{title}</h3>
+          <p className="mt-1 text-sm text-gray-600 leading-relaxed">{description}</p>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ProcessStepCard({ step, icon: Icon, title, description, result, timing }){
+  return (
+    <Card className="relative overflow-hidden rounded-2xl border-0 bg-white shadow-md ring-1 ring-black/5">
+      <CardContent className="space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+              <Icon className="h-6 w-6" />
+            </div>
+            <div>
+              <div className="text-xs uppercase tracking-widest text-emerald-600">этап {step}</div>
+              <h3 className="text-lg font-semibold">{title}</h3>
+            </div>
+          </div>
+          <Badge className="bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">{timing}</Badge>
+        </div>
+        <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
+        <div className="flex items-center gap-2 text-sm font-medium text-emerald-700">
+          <BadgeCheck className="h-4 w-4" />
+          <span>{result}</span>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function CaseStudyCard({ title, industry, description, result, tags = [], asset }){
+  return (
+    <Card className="h-full rounded-2xl border-0 shadow-md ring-1 ring-black/5">
+      <CardContent className="flex h-full flex-col gap-4 p-5">
+        <div className="aspect-[16/9] w-full overflow-hidden rounded-xl">
+          <AssetImg asset={asset} alt={title} />
+        </div>
+        <div className="space-y-2">
+          <div className="text-xs uppercase tracking-wide text-emerald-600">{industry}</div>
+          <h3 className="text-lg font-semibold">{title}</h3>
+          <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
+        </div>
+        <div className="mt-auto space-y-3">
+          <div className="flex items-center gap-2 text-sm font-medium text-emerald-700">
+            <Sparkles className="h-4 w-4" />
+            <span>{result}</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {tags.map((tag, index) => (
+              <Badge key={tag + index} className="bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function TestimonialCard({ quote, author, role, company, asset }){
+  return (
+    <Card className="h-full rounded-2xl border-0 bg-white shadow-md ring-1 ring-black/5">
+      <CardContent className="flex h-full flex-col gap-4">
+        <div className="flex items-start gap-3">
+          <div className="h-12 w-12 overflow-hidden rounded-full ring-2 ring-emerald-100">
+            <AssetImg asset={asset} alt={author} className="h-full w-full" />
+          </div>
+          <div>
+            <div className="text-sm font-semibold">{author}</div>
+            <div className="text-xs text-gray-500">{role}</div>
+            <div className="text-xs text-emerald-700">{company}</div>
+          </div>
+        </div>
+        <p className="text-sm text-gray-600 leading-relaxed">“{quote}”</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ResourceCard({ title, description, cta, asset, onRequest }){
+  return (
+    <Card className="h-full rounded-2xl border-0 bg-white shadow-md ring-1 ring-black/5">
+      <CardContent className="flex h-full flex-col gap-4">
+        <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-emerald-50">
+          <AssetImg asset={asset} alt={title} className="h-full w-full" />
+        </div>
+        <div className="space-y-2">
+          <h3 className="text-lg font-semibold">{title}</h3>
+          <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
+        </div>
+        <div className="mt-auto">
+          <Button onClick={onRequest} className="w-full bg-emerald-600 text-white hover:bg-emerald-700">
+            {cta}
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function GuaranteeCard({ icon: Icon, title, description }){
+  return (
+    <Card className="rounded-2xl border-0 bg-white shadow-md ring-1 ring-black/5">
+      <CardContent className="flex gap-4">
+        <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+          <Icon className="h-5 w-5" />
+        </div>
+        <div>
+          <h3 className="text-base font-semibold">{title}</h3>
+          <p className="mt-1 text-sm text-gray-600 leading-relaxed">{description}</p>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function KeywordCloud(){
+  return (
+    <div className="flex flex-wrap gap-2">
+      {keywordPhrases.map((phrase, index) => (
+        <Badge
+          key={phrase + index}
+          className="bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+        >
+          {phrase}
+        </Badge>
+      ))}
+    </div>
+  );
+}
+
 function PriceCalc(){
   const { materials } = useData();
   const [vol,setVol]=useState(250); const [material,setMaterial]=useState(materials[0]?.name||'PETG'); const [quality,setQuality]=useState('std');
@@ -385,10 +719,109 @@ class ErrorBoundary extends React.Component {
 function App(){
   const { materials } = useData();
   const [sentFiles,setSentFiles]=useState([]);
+  const [resourceRequested,setResourceRequested]=useState('');
   const contacts = getContacts();
 
-  useEffect(()=>{ document.title='3D ZIPPER — Фабрика деталей'; if(typeof window!=='undefined'){ const ico=window.__ZIPPER_FAVICON||window.__ZIPPER_LOGO; if(ico){ let link=document.querySelector('link[rel="icon"]'); if(!link){ link=document.createElement('link'); link.rel='icon'; document.head.appendChild(link);} link.href=ico; } } },[]);
+  useEffect(()=>{
+    if (typeof document === 'undefined') return;
+    const title='3D ZIPPER — фабрика 3D-печати и производства деталей';
+    const description='3D ZIPPER: промышленная 3D-печать, прототипирование и выпуск крупных деталей до 2 метров. Подбор материала, пост-обработка, монтаж и доставка по России.';
+    const keywords=keywordPhrases.join(', ');
+    document.title=title;
+    const setMeta=(selector,attrs)=>{
+      let tag=document.head.querySelector(selector);
+      if(!tag){
+        tag=document.createElement('meta');
+        document.head.appendChild(tag);
+      }
+      Object.entries(attrs).forEach(([k,v])=>{ tag.setAttribute(k,v); });
+    };
+    const ensureLink=(rel,href)=>{
+      let link=document.head.querySelector(`link[rel="${rel}"]`);
+      if(!link){ link=document.createElement('link'); link.rel=rel; document.head.appendChild(link); }
+      if(href) link.href=href;
+      return link;
+    };
+    const currentUrl=(typeof window!=='undefined' && window.location) ? window.location.href.split('#')[0] : 'https://3dzipper.ru/';
+    const ogImage=(typeof window!=='undefined' && (window.__ZIPPER_OG || window.__ZIPPER_LOGO)) || 'https://3dzipper.ru/og-image.jpg';
+    setMeta('meta[name="description"]',{ name:'description', content:description });
+    setMeta('meta[name="keywords"]',{ name:'keywords', content:keywords });
+    setMeta('meta[property="og:title"]',{ property:'og:title', content:title });
+    setMeta('meta[property="og:description"]',{ property:'og:description', content:description });
+    setMeta('meta[property="og:type"]',{ property:'og:type', content:'website' });
+    setMeta('meta[property="og:url"]',{ property:'og:url', content:currentUrl });
+    setMeta('meta[property="og:image"]',{ property:'og:image', content:ogImage });
+    setMeta('meta[name="twitter:card"]',{ name:'twitter:card', content:'summary_large_image' });
+    setMeta('meta[name="twitter:title"]',{ name:'twitter:title', content:title });
+    setMeta('meta[name="twitter:description"]',{ name:'twitter:description', content:description });
+    setMeta('meta[name="twitter:image"]',{ name:'twitter:image', content:ogImage });
+    ensureLink('canonical','https://3dzipper.ru/');
+    if(typeof window!=='undefined'){
+      const ico=window.__ZIPPER_FAVICON||window.__ZIPPER_LOGO;
+      if(ico){ ensureLink('icon',ico); }
+    }
+  },[]);
+  useEffect(()=>{
+    if(typeof document==='undefined' || typeof window==='undefined') return;
+    const scriptId='zipper-structured-data';
+    const existing=document.getElementById(scriptId);
+    if(existing && existing.parentNode){ existing.parentNode.removeChild(existing); }
+    const script=document.createElement('script');
+    script.type='application/ld+json';
+    script.id=scriptId;
+    const logo=window.__ZIPPER_LOGO || 'https://3dzipper.ru/logo.png';
+    script.text=JSON.stringify({
+      '@context':'https://schema.org',
+      '@type':'LocalBusiness',
+      name:'3D ZIPPER',
+      url:'https://3dzipper.ru/',
+      logo,
+      image: logo,
+      description:'Промышленная 3D-печать, прототипирование, отделка и монтаж деталей по всей России.',
+      telephone:'+7 (499) 350-90-16',
+      email:'AMSLLC@yandex.ru',
+      address:{
+        '@type':'PostalAddress',
+        streetAddress:'Большой бульвар, 42с1',
+        addressLocality:'Москва',
+        postalCode:'121205',
+        addressCountry:'RU'
+      },
+      areaServed:[{ '@type':'Country', name:'Россия' }, { '@type':'Country', name:'Казахстан' }],
+      sameAs:[
+        'https://www.youtube.com/@3dzipper',
+        'https://vk.com/3dzipper',
+        'https://t.me/zipper3d'
+      ],
+      makesOffer:[
+        {
+          '@type':'Offer',
+          name:'3D печать крупных деталей',
+          description:'FFF/FGF печать деталей до 2 метров, подбор материалов и пост-обработка.'
+        },
+        {
+          '@type':'Offer',
+          name:'Смоляная печать высокой точности',
+          description:'SLA печать, контроль качества и доводка для прототипов и мастер-моделей.'
+        }
+      ]
+    });
+    document.head.appendChild(script);
+    return ()=>{ if(script && script.parentNode){ script.parentNode.removeChild(script); } };
+  },[]);
   useEffect(()=>{ runSelfTests(); },[]);
+
+  const handleResourceRequest = (resource) => {
+    if(!resource) return;
+    setResourceRequested(resource.title);
+    submitLead({
+      lead_id:genLeadId(),
+      type:'resource',
+      resource:resource.leadType,
+      resource_title:resource.title,
+      utm:getUTM()
+    });
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-emerald-50/50 to-white text-gray-900">
@@ -397,14 +830,18 @@ function App(){
         <Container className="flex h-16 items-center justify-between">
           <Logo />
           <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+            <a className="hover:text-emerald-700" href="#advantages">Преимущества</a>
             <a className="hover:text-emerald-700" href="#services">Услуги</a>
-            <a className="hover:text-emerald-700" href="#materials">Материалы</a>
+            <a className="hover:text-emerald-700" href="#process">Процесс</a>
             <a className="hover:text-emerald-700" href="#cases">Кейсы</a>
+            <a className="hover:text-emerald-700" href="#materials">Материалы</a>
+            <a className="hover:text-emerald-700" href="#reviews">Отзывы</a>
+            <a className="hover:text-emerald-700" href="#faq">FAQ</a>
             <a className="hover:text-emerald-700" href="#contacts">Контакты</a>
           </nav>
           <div className="hidden items-center gap-2 md:flex">
             <Button className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={() => document.getElementById('calc')?.scrollIntoView({behavior:'smooth'})}>Загрузить модель</Button>
-            <Button variant="secondary" className="bg-white">Перезвоните за 30 сек</Button>
+            <Button variant="secondary" className="bg-white" onClick={()=>document.getElementById('cta')?.scrollIntoView({behavior:'smooth'})}>Перезвоните за 30 сек</Button>
           </div>
         </Container>
       </header>
@@ -414,9 +851,14 @@ function App(){
         <Container className="grid gap-8 pb-10 pt-10 md:grid-cols-2 md:pb-16 md:pt-16">
           <div className="flex flex-col justify-center">
             <motion.h1 className="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight max-w-[20ch] sm:max-w-none" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}}>
-              Фабрика деталей <span className="block text-emerald-700">3D ZIPPER</span>
+              Промышленная 3D‑печать <span className="block text-emerald-700">и производство деталей</span>
             </motion.h1>
-            <p className="mt-4 text-lg text-gray-700">От идеи до воплощения: печатаем панели, мебель, светильники и функциональные детали по вашим чертежам и 3D‑моделям.</p>
+            <p className="mt-4 text-lg text-gray-700">3D ZIPPER — фабрика прототипов и серийных изделий: крупногабаритная FGF/FFF печать до 2 м, точная SLA, инженерный аудит, отделка и монтаж по России.</p>
+            <ul className="mt-5 space-y-2 text-sm text-gray-600">
+              <li className="flex items-start gap-2"><BadgeCheck className="mt-0.5 h-4 w-4 text-emerald-600"/> <span>Коммерческое предложение за 1 рабочий день и расчёт окупаемости проекта</span></li>
+              <li className="flex items-start gap-2"><BadgeCheck className="mt-0.5 h-4 w-4 text-emerald-600"/> <span>30+ сертифицированных материалов: композиты, TPU, огнестойкие и пищевые</span></li>
+              <li className="flex items-start gap-2"><BadgeCheck className="mt-0.5 h-4 w-4 text-emerald-600"/> <span>Подписание NDA, договор и поставка в интересах юрлиц и госзакупок</span></li>
+            </ul>
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Stat icon={Ruler} label="Габариты" value="печать до 2 м" />
               <Stat icon={Layers} label="Материалы" value="30+ на складе" />
@@ -426,6 +868,7 @@ function App(){
               <Button className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={() => document.getElementById('calc')?.scrollIntoView({behavior:'smooth'})}>Узнать стоимость <ChevronRight className="ml-1 h-4 w-4"/></Button>
               <Button variant="secondary" className="bg-white" onClick={()=>window.open(contacts.whatsapp,'_blank')}>WhatsApp <MessageCircle className="ml-1 h-4 w-4"/></Button>
               <Button variant="secondary" className="bg-white" onClick={()=>window.open(contacts.telegram,'_blank')}>Telegram</Button>
+              <Button variant="secondary" className="bg-white" onClick={()=>document.getElementById('resources')?.scrollIntoView({behavior:'smooth'})}>Получить чек-лист</Button>
             </div>
           </div>
           <div className="space-y-4">
@@ -438,14 +881,50 @@ function App(){
         </Container>
       </section>
 
+      {/* Highlights */}
+      <section id="advantages" className="bg-gradient-to-b from-white via-emerald-50/40 to-white py-12 md:py-16">
+        <Container>
+          <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight">Почему выбирают 3D ZIPPER</h2>
+              <p className="mt-2 max-w-2xl text-sm text-gray-600">Промышленная команда, которая ведёт проект от идеи до внедрения. Фокус на экономике, качестве и масштабировании вашего продукта.</p>
+            </div>
+            <Button variant="secondary" className="bg-white" onClick={()=>document.getElementById('upload')?.scrollIntoView({behavior:'smooth'})}>Запросить расчёт сейчас</Button>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {highlights.map(item=>(
+              <FeatureHighlight key={item.title} {...item} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* Segmentation */}
       <section className="bg-white py-10 md:py-14">
         <Container>
           <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Кому помогаем</h2>
           <div className="grid gap-4 md:grid-cols-3">
-            <Card className="overflow-hidden rounded-2xl border-0 shadow-md ring-1 ring-black/5"><CardContent className="p-0"><div className="aspect-[16/9] w-full"><AssetImg asset="seg-design" alt="Строителям/дизайнерам"/></div><div className="p-5"><div className="mb-1 text-lg font-bold">Строителям/дизайнерам</div><p className="text-sm text-gray-600">Параметрические панели, зонирование, садово‑парковый декор, светильники.</p></div></CardContent></Card>
-            <Card className="overflow-hidden rounded-2xl border-0 shadow-md ring-1 ring-black/5"><CardContent className="p-0"><div className="aspect-[16/9] w-full"><AssetImg asset="seg-industrial" alt="Инженерам/производствам"/></div><div className="p-5"><div className="mb-1 text-lg font-bold">Инженерам/производствам</div><p className="text-sm text-gray-600">Импеллеры, шнеки, ролики, корпуса, прокладки. Подбор материала.</p></div></CardContent></Card>
-            <Card className="overflow-hidden rounded-2xl border-0 shadow-md ring-1 ring-black/5"><CardContent className="p-0"><div className="aspect-[16/9] w-full"><AssetImg asset="seg-consumer" alt="Частным клиентам"/></div><div className="p-5"><div className="mb-1 text-lg font-bold">Частным клиентам/предприятиям</div><p className="text-sm text-gray-600">Статуэтки, призы, рамки, подарки и кастомная мебель.</p></div></CardContent></Card>
+            <Card className="overflow-hidden rounded-2xl border-0 shadow-md ring-1 ring-black/5"><CardContent className="p-0"><div className="aspect-[16/9] w-full"><AssetImg asset="seg-design" alt="Архитекторам и дизайнерам"/></div><div className="p-5"><div className="mb-1 text-lg font-bold">Архитекторам и дизайнерам</div><p className="text-sm text-gray-600">Параметрические панели, зонирование пространств, декоративные элементы и светильники с монтажом.</p></div></CardContent></Card>
+            <Card className="overflow-hidden rounded-2xl border-0 shadow-md ring-1 ring-black/5"><CardContent className="p-0"><div className="aspect-[16/9] w-full"><AssetImg asset="seg-industrial" alt="Инженерам и производствам"/></div><div className="p-5"><div className="mb-1 text-lg font-bold">Инженерам и производствам</div><p className="text-sm text-gray-600">Импеллеры, шнеки, корпуса, оснастка и прокладки. Подбор материалов под температуру, химию и нагрузку.</p></div></CardContent></Card>
+            <Card className="overflow-hidden rounded-2xl border-0 shadow-md ring-1 ring-black/5"><CardContent className="p-0"><div className="aspect-[16/9] w-full"><AssetImg asset="seg-consumer" alt="Брендам и предпринимателям"/></div><div className="p-5"><div className="mb-1 text-lg font-bold">Брендам и предпринимателям</div><p className="text-sm text-gray-600">Малые серии продукции, подарки, мерч, корпуса для электроники и элементы интерьера под стиль бренда.</p></div></CardContent></Card>
+          </div>
+        </Container>
+      </section>
+
+      {/* Process */}
+      <section id="process" className="bg-emerald-50/40 py-12">
+        <Container>
+          <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight">Процесс работы</h2>
+              <p className="mt-2 max-w-3xl text-sm text-gray-600">Соблюдаем регламент проектов: от первого брифа до доставки и монтажа. Каждый этап сопровождаем документами и отчётами.</p>
+            </div>
+            <Button className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={()=>document.getElementById('calc')?.scrollIntoView({behavior:'smooth'})}>Заполнить бриф</Button>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {processSteps.map(step=>(
+              <ProcessStepCard key={step.title} {...step} />
+            ))}
           </div>
         </Container>
       </section>
@@ -468,6 +947,24 @@ function App(){
         </Container>
       </section>
 
+      {/* Case studies */}
+      <section id="cases" className="bg-white py-12">
+        <Container>
+          <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight">Кейсы и результаты</h2>
+              <p className="mt-2 max-w-3xl text-sm text-gray-600">Решаем задачи интерьера, промышленности и электроники. Ниже — несколько примеров с измеримыми показателями.</p>
+            </div>
+            <Button variant="secondary" className="bg-white" onClick={()=>document.getElementById('upload')?.scrollIntoView({behavior:'smooth'})}>Отправить задачу</Button>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {caseStudies.map(caseItem=>(
+              <CaseStudyCard key={caseItem.title} {...caseItem} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* Materials teaser */}
       <section id="materials" className="py-12">
         <Container>
@@ -480,8 +977,68 @@ function App(){
         </Container>
       </section>
 
+      {/* Testimonials */}
+      <section id="reviews" className="bg-gradient-to-b from-white to-emerald-50/60 py-12">
+        <Container>
+          <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight">Отзывы и рекомендации</h2>
+              <p className="mt-2 max-w-3xl text-sm text-gray-600">Клиенты ценят скорость, инженерный подход и сервис. Мы сопровождаем проекты архитектуры, производства и электроники.</p>
+            </div>
+            <Button className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={()=>document.getElementById('upload')?.scrollIntoView({behavior:'smooth'})}>Получить консультацию</Button>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {testimonials.map(item=>(
+              <TestimonialCard key={item.author} {...item} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Guarantees */}
+      <section id="guarantee" className="bg-white py-12">
+        <Container>
+          <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight">Гарантии и сервис</h2>
+              <p className="mt-2 max-w-3xl text-sm text-gray-600">Работаем официально и берём ответственность за результат. Держим сроки, страхуем риски и сопровождаем проект после поставки.</p>
+            </div>
+            <Button variant="secondary" className="bg-white" onClick={()=>document.getElementById('contacts')?.scrollIntoView({behavior:'smooth'})}>Получить договор</Button>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {guaranteePoints.map(item=>(
+              <GuaranteeCard key={item.title} {...item} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Resources */}
+      <section id="resources" className="bg-emerald-50/30 py-12">
+        <Container>
+          <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight">Полезные материалы</h2>
+              <p className="mt-2 max-w-3xl text-sm text-gray-600">Подготовили чек-листы и калькуляторы, которые помогут быстрее стартовать проект и посчитать экономику.</p>
+            </div>
+            <Button className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={()=>document.getElementById('calc')?.scrollIntoView({behavior:'smooth'})}>Рассчитать стоимость</Button>
+          </div>
+          {resourceRequested && (
+            <div className="mb-4 rounded-2xl bg-white p-4 text-sm text-emerald-800 ring-1 ring-emerald-200">
+              <div className="font-semibold">{resourceRequested}</div>
+              <p className="mt-1 text-gray-600">Мы отправим материал на вашу почту после уточнения задачи менеджером.</p>
+            </div>
+          )}
+          <div className="grid gap-4 md:grid-cols-3">
+            {resources.map(item=>(
+              <ResourceCard key={item.title} {...item} onRequest={()=>handleResourceRequest(item)} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* FAQ */}
-      <section className="bg-gradient-to-b from-white to-emerald-50/60 py-12">
+      <section id="faq" className="bg-gradient-to-b from-white to-emerald-50/60 py-12">
         <Container className="grid gap-8 lg:grid-cols-2">
           <div>
             <h2 className="mb-4 text-2xl font-extrabold tracking-tight">FAQ</h2>
@@ -489,18 +1046,126 @@ function App(){
               <AccordionItem value="item-1"><AccordionTrigger className="text-left">Какие файлы можно загрузить?</AccordionTrigger><AccordionContent>STL, STEP/IGES, 3MF, OBJ и PDF‑чертежи. Максимальный размер — до 500 МБ.</AccordionContent></AccordionItem>
               <AccordionItem value="item-2"><AccordionTrigger className="text-left">Печатаете крупногабаритные изделия?</AccordionTrigger><AccordionContent>Да, монолитом до 2 м; больше — секционно с точной стыковкой.</AccordionContent></AccordionItem>
               <AccordionItem value="item-3"><AccordionTrigger className="text-left">Покраска в цвет RAL?</AccordionTrigger><AccordionContent>Да, окраска по RAL, лакировка, химическое сглаживание и др.</AccordionContent></AccordionItem>
+              <AccordionItem value="item-4"><AccordionTrigger className="text-left">Какие сроки и логистика?</AccordionTrigger><AccordionContent>Средний срок производства — 1–7 рабочих дней. Доставляем по Москве собственным транспортом, по РФ и СНГ — транспортными компаниями с жёсткой упаковкой.</AccordionContent></AccordionItem>
+              <AccordionItem value="item-5"><AccordionTrigger className="text-left">Работаете с юрлицами и госзакупками?</AccordionTrigger><AccordionContent>Да, заключаем договор, подписываем NDA, выставляем счёт и закрывающие документы. Оплата по безналу, возможна отсрочка и работа по 44/223-ФЗ.</AccordionContent></AccordionItem>
+              <AccordionItem value="item-6"><AccordionTrigger className="text-left">Поможете с моделированием и 3D‑сканированием?</AccordionTrigger><AccordionContent>Наши инженеры сделают 3D‑скан, подготовят чертежи и доведут модель до печати. Возможен выезд на объект и реверс-инжиниринг.</AccordionContent></AccordionItem>
             </Accordion>
           </div>
           <div><PriceCalc /></div>
         </Container>
       </section>
 
+      {/* SEO text */}
+      <section id="seo" className="bg-white py-12">
+        <Container className="space-y-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="space-y-4">
+              <h2 className="text-2xl font-extrabold tracking-tight">3D печать деталей и прототипов в Москве и по России</h2>
+              <p className="text-sm text-gray-600 leading-relaxed">3D ZIPPER — производственная компания, специализирующаяся на крупногабаритной FGF/FFF печати, точной SLA печати и пост-обработке. Мы работаем с архитекторами, промышленными инженерами и предпринимателями, подбирая оптимальную технологию для каждого изделия.</p>
+              <p className="text-sm text-gray-600 leading-relaxed">Собственный парк из 12+ промышленных принтеров позволяет запускать детали до 2000 мм по одной оси, печатать эластичные элементы из TPU, инженерные детали из PA+CF и эстетичные панели из PETG/ASA. В штате — инженеры-конструкторы, технологи и отдел контроля качества.</p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2 text-sm text-gray-600"><Factory className="mt-0.5 h-4 w-4 text-emerald-600"/><span>Серийные запуски 24/7 с протоколом качества и фото-отчётами по каждому этапу.</span></div>
+                <div className="flex items-start gap-2 text-sm text-gray-600"><Sparkles className="mt-0.5 h-4 w-4 text-emerald-600"/><span>Пост-обработка: шлифовка, покраска по RAL, химическое сглаживание, гальваника, подсветка.</span></div>
+                <div className="flex items-start gap-2 text-sm text-gray-600"><FileText className="mt-0.5 h-4 w-4 text-emerald-600"/><span>Помогаем с технической документацией, паспортами, расчётом прочности и пакетами для тендеров.</span></div>
+              </div>
+            </div>
+            <Card className="rounded-2xl border-0 bg-emerald-50/60 shadow-md ring-1 ring-emerald-200">
+              <CardHeader>
+                <CardTitle className="text-lg">Когда 3D печать выгоднее классического производства</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm text-gray-600">
+                <div className="flex items-start gap-2"><BadgeCheck className="mt-0.5 h-4 w-4 text-emerald-600"/><span>Запуск новой линейки или единичные изделия без затрат на пресс-формы и штампы.</span></div>
+                <div className="flex items-start gap-2"><BadgeCheck className="mt-0.5 h-4 w-4 text-emerald-600"/><span>Сложная органическая геометрия, топологическая оптимизация и облегчённые конструкции.</span></div>
+                <div className="flex items-start gap-2"><BadgeCheck className="mt-0.5 h-4 w-4 text-emerald-600"/><span>Модернизация существующих деталей, которые больше не выпускают или нужно адаптировать.</span></div>
+                <div className="flex items-start gap-2"><BadgeCheck className="mt-0.5 h-4 w-4 text-emerald-600"/><span>Производство по требованию: печатаем по мере необходимости и храним цифровой склад.</span></div>
+              </CardContent>
+            </Card>
+          </div>
+          <div>
+            <KeywordCloud />
+          </div>
+        </Container>
+      </section>
+
+      {/* CTA */}
+      <section id="cta" className="bg-emerald-600 py-12 text-white">
+        <Container className="grid gap-8 md:grid-cols-[2fr_1fr] md:items-center">
+          <div className="space-y-4">
+            <h2 className="text-3xl font-extrabold tracking-tight">Получите расчёт и план запуска за 24 часа</h2>
+            <p className="text-sm text-emerald-50">Пришлите модель или описание задачи — инженер уточнит детали, подберёт материалы и подготовит коммерческое предложение с альтернативными технологиями.</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Button className="bg-white text-emerald-700 hover:bg-emerald-50" onClick={()=>document.getElementById('upload')?.scrollIntoView({behavior:'smooth'})}>Загрузить файлы</Button>
+              <Button variant="secondary" className="bg-emerald-500/80 text-white hover:bg-emerald-500" onClick={()=>window.open(contacts.whatsapp,'_blank')}>Написать в WhatsApp</Button>
+              <Button variant="secondary" className="bg-emerald-500/80 text-white hover:bg-emerald-500" onClick={()=>window.open('tel:+74993509016','_self')}>Позвонить +7 (499) 350-90-16</Button>
+              <Button variant="secondary" className="bg-emerald-500/80 text-white hover:bg-emerald-500" onClick={()=>submitLead({ lead_id:genLeadId(), type:'callback', utm:getUTM() })}>Запросить звонок</Button>
+            </div>
+          </div>
+          <Card className="rounded-2xl border-0 bg-white/10 p-5 shadow-lg backdrop-blur">
+            <div className="space-y-3 text-sm text-emerald-50">
+              <div className="flex items-center gap-2"><Badge className="bg-white/20 text-white">Работаем 7 дней</Badge></div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-emerald-200">Адрес</div>
+                <div>Москва, ИЦ «Сколково», Большой бульвар, 42с1</div>
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-emerald-200">E-mail</div>
+                <div>AMSLLC@yandex.ru</div>
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-emerald-200">Юр. лицо</div>
+                <div>ООО «САП», ИНН 3443152368, ОГРН 1243400004264</div>
+              </div>
+            </div>
+          </Card>
+        </Container>
+      </section>
+
       {/* Footer */}
       <footer id="contacts" className="border-t bg-white">
-        <Container className="grid gap-8 py-10 md:grid-cols-3">
-          <div className="space-y-3"><Logo /><p className="text-sm text-gray-600">Фабрика деталей: от идеи до воплощения. Печать, отделка, сборка.</p><div className="flex gap-2"><Badge className="bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">FFF/FGF</Badge><Badge className="bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">SLA</Badge></div></div>
-          <div><h4 className="mb-3 font-semibold">Контакты</h4><ul className="space-y-2 text-sm text-gray-700"><li>Юр. лицо: ООО «САП»</li><li>ИНН/КПП: 3443152368 / 773101001</li><li>ОГРН: 1243400004264</li><li>Москва, ИЦ «Сколково»</li><li>Тел: <a href="tel:+74993509016" className="underline">+7 (499) 350-90-16</a></li><li>E-mail: AMSLLC@yandex.ru</li></ul></div>
-          <div><h4 className="mb-3 font-semibold">Действие</h4><div className="space-y-2"><Button className="w-full bg-emerald-600 text-white hover:bg-emerald-700" onClick={() => document.getElementById('upload')?.scrollIntoView({behavior:'smooth'})}>Загрузить модель</Button><Button variant="secondary" className="w-full">Заказать звонок за 30 сек</Button></div></div>
+        <Container className="grid gap-8 py-10 md:grid-cols-4">
+          <div className="space-y-3">
+            <Logo />
+            <p className="text-sm text-gray-600">Фабрика деталей: от идеи до воплощения. Печать, отделка, сборка и внедрение.</p>
+            <div className="flex gap-2">
+              <Badge className="bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">FFF/FGF</Badge>
+              <Badge className="bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">SLA</Badge>
+            </div>
+          </div>
+          <div>
+            <h4 className="mb-3 font-semibold">Навигация</h4>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li><a className="hover:text-emerald-700" href="#advantages">Преимущества</a></li>
+              <li><a className="hover:text-emerald-700" href="#services">Услуги</a></li>
+              <li><a className="hover:text-emerald-700" href="#cases">Кейсы</a></li>
+              <li><a className="hover:text-emerald-700" href="#materials">Материалы</a></li>
+              <li><a className="hover:text-emerald-700" href="#resources">Материалы для скачивания</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="mb-3 font-semibold">Основные услуги</h4>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li>Крупногабаритная 3D-печать FGF/FFF</li>
+              <li>Смоляная печать SLA и мастер-модели</li>
+              <li>Корпуса и функциональные детали из ASA/PA+CF</li>
+              <li>Параметрические панели и интерьерные элементы</li>
+              <li>3D-сканирование и инженерный аудит</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="mb-3 font-semibold">Контакты</h4>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li>ООО «САП», ИНН 3443152368</li>
+              <li>ОГРН 1243400004264</li>
+              <li>Москва, ИЦ «Сколково»</li>
+              <li><a href="tel:+74993509016" className="underline">+7 (499) 350-90-16</a></li>
+              <li><a href={`mailto:AMSLLC@yandex.ru`} className="underline">AMSLLC@yandex.ru</a></li>
+            </ul>
+            <div className="mt-4 space-y-2">
+              <Button className="w-full bg-emerald-600 text-white hover:bg-emerald-700" onClick={() => document.getElementById('upload')?.scrollIntoView({behavior:'smooth'})}>Загрузить модель</Button>
+              <Button variant="secondary" className="w-full" onClick={()=>window.open(contacts.whatsapp,'_blank')}>Написать в WhatsApp</Button>
+              <Button variant="secondary" className="w-full" onClick={()=>document.getElementById('cta')?.scrollIntoView({behavior:'smooth'})}>Заказать звонок</Button>
+            </div>
+          </div>
         </Container>
         <div className="border-t py-4 text-center text-xs text-gray-500">© {new Date().getFullYear()} 3D ZIPPER. Все права защищены.</div>
       </footer>
